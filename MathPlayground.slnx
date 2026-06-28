@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Base/">
+    <Project Path="Base/Base.WPF/Base.WPF.csproj" />
+    <Project Path="Base/Base/Base.csproj" />
+  </Folder>
+  <Project Path="MathPlayground/MathPlayground.csproj" />
+</Solution>

@@ -1,0 +1,31 @@
+﻿<Window x:Class="MathPlayground.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MathPlayground"
+        xmlns:prism="http://prismlibrary.com/"
+        xmlns:viewModels="clr-namespace:MathPlayground.ViewModels"
+        xmlns:controls="clr-namespace:MathPlayground.Views.Controls"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" 
+                    Command="{Binding ExitCommand}"/>
+    </Window.InputBindings>
+    <Grid>
+        <TabControl>
+            <TabItem Header="Slider">
+                <controls:RiemannIntegralControl Background="Gray"/>
+            </TabItem>
+            <TabItem Header="Integral">
+                <controls:RiemannIntegralControl Background="Gray"/>
+            </TabItem>
+            <TabItem Header="Sqrt(Z)">
+
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,0 +1,34 @@
+﻿<UserControl x:Class="MathPlayground.Views.Controls.RiemannIntegralControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MathPlayground.Views.Controls"
+             xmlns:drawControl="clr-namespace:Base.WPF.DrawControl;assembly=Base.WPF"
+             mc:Ignorable="d" 
+             d:Background="White"
+             d:DesignHeight="450" d:DesignWidth="800"
+             d:DataContext="{d:DesignInstance local:IntegralContext}">
+    <Grid x:Name="grid" SizeChanged="OnSizeChanged" RowDefinitions="*,*">
+        <drawControl:DrawControl x:Name="drawControl" Grid.RowSpan="2"/>
+        <StackPanel Grid.Row="1">
+            <DockPanel Margin="10">
+                <TextBlock Margin="0,0, 20,0">
+                    <Run Text="dr"/>
+                    <Run Text="("/>
+                    <Run Text="{Binding ElementName=dr, Path=Value, StringFormat=N2}"/>
+                    <Run Text=")"/>
+                </TextBlock>
+                <local:QuadraticSlider From="1" To="1000" x:Name="dr" 
+                                       ValueChanged="Dr_OnValueChanged"
+                                       Style="{StaticResource {x:Type Slider}}"/>
+            </DockPanel>
+
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="21" FontWeight="Bold">
+                <Run Text="PI:"/>
+                <Run Text="{Binding PI, StringFormat=N6}"/>
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</UserControl>
