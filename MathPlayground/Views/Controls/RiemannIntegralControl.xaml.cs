@@ -24,13 +24,14 @@ public partial class RiemannIntegralControl
             MaxX = 1,
             MinY = -1,
             MaxY = 1,
+            AspectRatio = vec2(1,1),
             Draw = Draw
         };
     }
 
-    float f(float x)
+    float f(float x, float r = 1.0f)
     {
-        return sqrt(abs(1.0f - x * x));
+        return sqrt(abs(r - x * x));
     }
 
     void Draw(DrawContext dc)
@@ -50,7 +51,7 @@ public partial class RiemannIntegralControl
         dc.LineColor = Colors.Blue;
         var minX = center.X;
         var maxX = center.X + radius.X;
-        var drValue = (float)dr.Value;
+        var drValue = dr.Value;
         var dx = (maxX - minX) / drValue;
 
         var sumArea = 0f;
@@ -68,16 +69,8 @@ public partial class RiemannIntegralControl
         }
 
         _Ctx.PI = sumArea * 4.0f;
-
-        //Console.WriteLine($"PI: {sumArea * 4.0}");
     }
-
-    void OnSizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        var size = min(e.NewSize.Height, e.NewSize.Width);
-        drawControl.Width = drawControl.Height = size;
-    }
-
+    
     void Dr_OnValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         drawControl.Controller?.Redraw();

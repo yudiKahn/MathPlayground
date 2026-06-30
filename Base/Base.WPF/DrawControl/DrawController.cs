@@ -7,6 +7,8 @@ public class DrawController
 {
     public DrawControl DrawControl { get; set; }
 
+    public Vector2d? AspectRatio { get; set; }
+    
     public Action Init { get; set; }
     public Action<DrawContext> Draw { get; set; }
     public Action<int, int> Resize { get; set; }

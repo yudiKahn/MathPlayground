@@ -17,14 +17,14 @@
     </Window.InputBindings>
     <Grid>
         <TabControl>
-            <TabItem Header="Slider">
-                <controls:RiemannIntegralControl Background="Gray"/>
-            </TabItem>
+            <!--<TabItem Header="Slider">
+                <controls:SliderGraphControl/>
+            </TabItem>-->
             <TabItem Header="Integral">
-                <controls:RiemannIntegralControl Background="Gray"/>
+                <controls:RiemannIntegralControl/>
             </TabItem>
-            <TabItem Header="Sqrt(Z)">
-
+            <TabItem Header="Zeros">
+                <controls:NewtonRaphsonControl/>
             </TabItem>
         </TabControl>
     </Grid>

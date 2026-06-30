@@ -3,6 +3,7 @@ using System.Windows.Controls;
 
 namespace MathPlayground.Views.Controls;
 
+
 public class QuadraticSlider : Slider
 {
     #region DependencyProperty: From
@@ -49,7 +50,6 @@ public class QuadraticSlider : Slider
         });
 
     #endregion
-
 
     public override void BeginInit()
     {

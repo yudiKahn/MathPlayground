@@ -1,4 +1,5 @@
 ﻿using Base.WPF.DrawControl.Extensions;
+using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -60,7 +61,7 @@ public partial class DrawControl
             var maxX = Controller.MaxX;
             var maxY = Controller.MaxY;
 
-            // Is AspectRation == 1:
+            // Is AspectRatio == 1:
 
             var width = panel.ActualWidth;
             var height = panel.ActualHeight;
@@ -139,5 +140,28 @@ public partial class DrawControl
     void DrawControl_OnPreviewMouseMove(object sender, MouseEventArgs e)
     {
         panel.MouseMoveAction?.Invoke(e);
+    }
+
+
+    void DrawControl_OnSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (Controller.AspectRatio is not { } ar) return;
+        
+        var maxW = e.NewSize.Width;
+        var maxH = e.NewSize.Height;
+
+        var wBasedH = maxH * ar.X / ar.Y;
+        var hBasedW = maxW * ar.Y / ar.X;
+
+        if (wBasedH <= maxW)
+        {
+            panel.Width = wBasedH;
+            panel.Height = maxH;
+        }
+        else
+        {
+            panel.Width = maxW;
+            panel.Height = hBasedW;
+        }
     }
 }

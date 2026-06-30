@@ -6,8 +6,19 @@
              xmlns:local="clr-namespace:MathPlayground.Views.Controls"
              xmlns:drawControl="clr-namespace:Base.WPF.DrawControl;assembly=Base.WPF"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid SizeChanged="OnSizeChanged">
-        <drawControl:DrawControl x:Name="drawControl" Grid.RowSpan="2"/>
+             d:DesignHeight="450" d:DesignWidth="800"
+             d:DataContext="{d:DesignInstance local:SliderGraphContext}">
+    <Grid x:Name="grid" RowDefinitions="50,*,50">
+        <drawControl:DrawControl x:Name="drawControl" Grid.Row="1"/>
+        <Grid Grid.Row="2">
+            <ComboBox HorizontalAlignment="Left" Width="150"
+                      SelectedItem="{Binding Effect}"
+                      ItemsSource="{Binding Effects}"/>
+
+            <local:QuadraticSlider Width="300" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Style="{StaticResource {x:Type Slider}}"
+                                   x:Name="slider"
+                                   From="0" To="1" ValueChanged="RangeBase_OnValueChanged"/>
+        </Grid>
     </Grid>
 </UserControl>

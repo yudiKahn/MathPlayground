@@ -11,27 +11,25 @@ public class DrawContext
 {
     public DrawingContext DrawingContext { get; set; }
 
-    Pen _CurrentPen;
-    Brush _CurrentBrush;
+    Pen? _CurrentPen;
+    Brush? _CurrentBrush;
 
     public float PointSize { get; set; } = 5;
 
     #region Property: LineWidth
 
-    float _LineWidth = 1;
-
     public float LineWidth
     {
-        get => _LineWidth;
+        get;
         set
         {
-            if (_LineWidth != value)
+            if (_CurrentPen is null || abs(field - value) > 0.01)
             {
-                _LineWidth = value;
-                _CurrentPen = new Pen(new SolidColorBrush(_LineColor), _LineWidth);
+                field = value;
+                _CurrentPen = new Pen(new SolidColorBrush(_LineColor), field);
             }
         }
-    }
+    } = 1;
 
     #endregion
 
@@ -39,19 +37,19 @@ public class DrawContext
 
     #region Property: FillColor
 
-    Color _FillColor = Colors.Black;
     public Color FillColor
     {
-        get => _FillColor;
+        get;
         set
         {
-            if (_FillColor != value)
+            if (_CurrentBrush is null || field != value)
             {
-                _FillColor = value;
+                field = value;
                 _CurrentBrush = new SolidColorBrush(value);
             }
         }
-    }
+    } = Colors.Black;
+
     #endregion
 
     #region Property: LineColor
@@ -62,7 +60,7 @@ public class DrawContext
         get => _LineColor;
         set
         {
-            if (_LineColor != value)
+            if (_CurrentPen is null || _LineColor != value)
             {
                 _LineColor = value;
                 _CurrentPen = new Pen(new SolidColorBrush(value), LineWidth);

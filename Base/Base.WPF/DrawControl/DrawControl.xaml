@@ -9,6 +9,7 @@
     d:DesignWidth="800"
     Background="Transparent"
     PreviewMouseMove="DrawControl_OnPreviewMouseMove"
+    SizeChanged="DrawControl_OnSizeChanged"
     mc:Ignorable="d">
 
     <drawControl1:DrawPanel
